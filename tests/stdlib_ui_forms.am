@@ -9,7 +9,7 @@ class Program {
         // by gcc.
         let light: Theme = Theme.Light()
         let surf: Color = light.GetSurface()
-        let surfOk: bool = surf.GetR() == 255
+        var surfOk: bool = surf.GetR() == 255
         if (surfOk) { surfOk = surf.GetG() == 255 }
         if (surfOk) { surfOk = surf.GetB() == 255 }
         if (surfOk) {
@@ -21,7 +21,7 @@ class Program {
         // ── Theme.Dark background ────────────────────────
         let dark: Theme = Theme.Dark()
         let bg: Color = dark.GetBackground()
-        let bgOk: bool = bg.GetR() < 50
+        var bgOk: bool = bg.GetR() < 50
         if (bgOk) { bgOk = bg.GetG() < 50 }
         if (bgOk) { bgOk = bg.GetB() < 50 }
         if (bgOk) {
@@ -39,7 +39,7 @@ class Program {
         }
 
         // ── WidgetKind constants ─────────────────────────
-        let wkOk: bool = WidgetKind.LABEL() == 0
+        var wkOk: bool = WidgetKind.LABEL() == 0
         if (wkOk) { wkOk = WidgetKind.BUTTON() == 1 }
         if (wkOk) {
             Console.WriteLine("[PASS] WidgetKind constants")
@@ -49,7 +49,7 @@ class Program {
 
         // ── Widget.Label factory ─────────────────────────
         let lbl: Widget = Widget.Label("hi", 0, 0, 80, 24)
-        let lblOk: bool = lbl.GetKind() == WidgetKind.LABEL()
+        var lblOk: bool = lbl.GetKind() == WidgetKind.LABEL()
         if (lblOk) { lblOk = lbl.GetText() == "hi" }
         if (lblOk) { lblOk = lbl.GetW() == 80 }
         if (lblOk) { lblOk = lbl.GetVisible() }
@@ -61,7 +61,7 @@ class Program {
 
         // ── Widget.Button + default OnClick flips Pressed ──
         let btn: Widget = Widget.Button("OK", 5, 5, 100, 30)
-        let btnOk: bool = btn.GetKind() == WidgetKind.BUTTON()
+        var btnOk: bool = btn.GetKind() == WidgetKind.BUTTON()
         if (btnOk) { btnOk = btn.GetText() == "OK" }
         if (btnOk) { btnOk = !btn.GetPressed() }
         if (btnOk) {
@@ -77,7 +77,7 @@ class Program {
 
         // ── Widget.Contains hit-test ─────────────────────
         let w: Widget = Widget.Label("hit", 10, 20, 100, 50)
-        let hitOk: bool = w.Contains(50, 40)
+        var hitOk: bool = w.Contains(50, 40)
         if (hitOk) { hitOk = !w.Contains(5, 40) }
         if (hitOk) { hitOk = !w.Contains(115, 40) }
         if (hitOk) { hitOk = !w.Contains(50, 80) }
@@ -91,7 +91,7 @@ class Program {
 
         // ── Form add + child count ───────────────────────
         let f: Form = new Form("smoke", 320, 240)
-        let fOk: bool = f.ChildCount() == 0
+        var fOk: bool = f.ChildCount() == 0
         if (fOk) { fOk = f.GetTitle() == "smoke" }
         if (fOk) { fOk = f.GetWidth() == 320 }
         if (fOk) {
@@ -107,7 +107,7 @@ class Program {
 
         // ── Form.Close flips ShouldClose ─────────────────
         let f2: Form = new Form("close-me", 100, 100)
-        let cOk: bool = !f2.ShouldClose()
+        var cOk: bool = !f2.ShouldClose()
         if (cOk) {
             f2.Close()
             cOk = f2.ShouldClose()
@@ -119,7 +119,7 @@ class Program {
         }
 
         // ── LayoutKind constants ─────────────────────────
-        let lkOk: bool = LayoutKind.ABSOLUTE() == 0
+        var lkOk: bool = LayoutKind.ABSOLUTE() == 0
         if (lkOk) { lkOk = LayoutKind.STACK_VERTICAL() == 1 }
         if (lkOk) { lkOk = LayoutKind.STACK_HORIZONTAL() == 2 }
         if (lkOk) { lkOk = LayoutKind.GRID() == 3 }
@@ -151,7 +151,7 @@ class Program {
         // through the same cgen parens-lost bug as Layout.Apply
         // (260 instead of 270 in the emitted C). Hardcoded ints
         // sidestep the precedence breakage at the assertion site.
-        let svOk: bool = sv0.GetX() == 10
+        var svOk: bool = sv0.GetX() == 10
         if (svOk) { svOk = sv0.GetY() == 10 }
         if (svOk) { svOk = sv0.GetW() == 180 }
         if (svOk) { svOk = sv1.GetY() == 140 }   // 10 + 120 + 10
@@ -178,7 +178,7 @@ class Program {
         let sh0: Widget = hForm.GetChild(0)
         let sh1: Widget = hForm.GetChild(1)
         let sh2: Widget = hForm.GetChild(2)
-        let shOk: bool = sh0.GetX() == 10
+        var shOk: bool = sh0.GetX() == 10
         if (shOk) { shOk = sh0.GetH() == 180 }
         if (shOk) { shOk = sh1.GetX() == 140 }   // 10 + 120 + 10
         if (shOk) { shOk = sh2.GetX() == 270 }   // 10 + 2*(120+10) — hardcoded, see svOk
@@ -200,7 +200,7 @@ class Program {
         let g1: Widget = gForm.GetChild(1)
         let g2: Widget = gForm.GetChild(2)
         let g3: Widget = gForm.GetChild(3)
-        let gOk: bool = g0.GetX() == 10
+        var gOk: bool = g0.GetX() == 10
         if (gOk) { gOk = g1.GetX() == 115 }
         if (gOk) { gOk = g2.GetY() == 115 }
         if (gOk) { gOk = g3.GetX() == 115 }
@@ -217,7 +217,7 @@ class Program {
         aForm.SetLayout(Layout.Absolute())
         aForm.ApplyLayout()
         let a0: Widget = aForm.GetChild(0)
-        let aOk: bool = a0.GetX() == 42
+        var aOk: bool = a0.GetX() == 42
         if (aOk) { aOk = a0.GetY() == 99 }
         if (aOk) { aOk = a0.GetW() == 50 }
         if (aOk) {
@@ -228,7 +228,7 @@ class Program {
 
         // ── CheckBox toggle on OnClick ───────────────────
         let cb: Widget = Widget.CheckBox("agree", 0, 0, 100, 24)
-        let cbOk: bool = cb.GetKind() == WidgetKind.CHECKBOX()
+        var cbOk: bool = cb.GetKind() == WidgetKind.CHECKBOX()
         if (cbOk) { cbOk = !cb.GetChecked() }
         if (cbOk) {
             let ev: Event = new Event()
@@ -269,7 +269,7 @@ class Program {
         let rev: Event = new Event()
         r0.OnClick(rev)
         radioForm.UncheckGroup(r0.GetGroup(), r0)
-        let radioOk: bool = r0.GetChecked()
+        var radioOk: bool = r0.GetChecked()
         if (radioOk) { radioOk = !r1.GetChecked() }
         if (radioOk) { radioOk = !r2.GetChecked() }
         if (radioOk) { radioOk = r3.GetChecked() }   // group 2 — untouched
@@ -281,7 +281,7 @@ class Program {
 
         // ── TextBox HandleKey: insert + backspace ────────
         let tb: Widget = Widget.TextBox("hi", 0, 0, 100, 24)
-        let tbOk: bool = tb.GetKind() == WidgetKind.TEXTBOX()
+        var tbOk: bool = tb.GetKind() == WidgetKind.TEXTBOX()
         if (tbOk) { tbOk = tb.GetText() == "hi" }
         if (tbOk) { tbOk = tb.GetCursorPos() == 2 }
         // HandleKey ignores events when Focused=false.
@@ -317,7 +317,7 @@ class Program {
 
         // ── Panel construction ───────────────────────────
         let panel: Widget = Widget.Panel(10, 10, 200, 100)
-        let panelOk: bool = panel.GetKind() == WidgetKind.PANEL()
+        var panelOk: bool = panel.GetKind() == WidgetKind.PANEL()
         if (panelOk) { panelOk = panel.GetX() == 10 }
         if (panelOk) { panelOk = panel.GetW() == 200 }
         if (panelOk) { panelOk = panel.GetVisible() }
@@ -333,7 +333,7 @@ class Program {
         lbItems.Add("beta")
         lbItems.Add("gamma")
         let listBox: Widget = Widget.ListBox(lbItems, 0, 0, 200, 100)
-        let lbOk: bool = listBox.GetKind() == WidgetKind.LISTBOX()
+        var lbOk: bool = listBox.GetKind() == WidgetKind.LISTBOX()
         if (lbOk) { lbOk = listBox.GetItemCount() == 3 }
         if (lbOk) { lbOk = listBox.GetSelectedIndex() == -1 }
         // Simulate click on row 1 (y = rowH * 1 = 20).
@@ -356,7 +356,7 @@ class Program {
         cbItems.Add("green")
         cbItems.Add("blue")
         let combo: Widget = Widget.ComboBox(cbItems, "pick one", 0, 0, 150, 24)
-        let coOk: bool = combo.GetKind() == WidgetKind.COMBOBOX()
+        var coOk: bool = combo.GetKind() == WidgetKind.COMBOBOX()
         if (coOk) { coOk = !combo.GetOpen() }
         if (coOk) { coOk = combo.GetSelectedIndex() == -1 }
         // Click on closed row → opens.
@@ -388,7 +388,7 @@ class Program {
         mbItems.Add("Edit")
         mbItems.Add("View")
         let menubar: Widget = Widget.MenuBar(mbItems, 0, 0, 300, 24)
-        let mbOk: bool = menubar.GetKind() == WidgetKind.MENUBAR()
+        var mbOk: bool = menubar.GetKind() == WidgetKind.MENUBAR()
         if (mbOk) { mbOk = !menubar.GetOpen() }
         // Click on title 1 (cellW=100, click at x=150 → idx=1).
         if (mbOk) {
@@ -424,7 +424,7 @@ class Program {
         stackForm.Resize(200, 220)
         let rz0: Widget = stackForm.GetChild(0)
         let rz2: Widget = stackForm.GetChild(2)
-        let rOk: bool = rz0.GetH() == 60
+        var rOk: bool = rz0.GetH() == 60
         if (rOk) { rOk = rz2.GetY() == 150 }   // 10 + 2*(60+10) — hardcoded, see svOk
         if (rOk) {
             Console.WriteLine("[PASS] Form.Resize repacks")

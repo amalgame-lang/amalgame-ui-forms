@@ -13,9 +13,9 @@
 
 [package]
 name              = "amalgame-ui-forms"
-version           = "0.1.4"
+version           = "0.1.5"
 license           = "Apache-2.0"
-description       = "Retained-mode Forms toolkit — Form/Button/TextBox/layouts/theming on top of amalgame-ui-sdl."
+description       = "v0.1.5: locals that are reassigned are declared with var instead of let (amc now rejects reassigning a let binding; also builds with earlier amc). Retained-mode Forms toolkit — Form/Button/TextBox/layouts/theming on top of amalgame-ui-sdl."
 authors           = ["Bastien Mouget"]
 required-amalgame = ">=0.8.10"
 # v0.1.4 drops the `@c { return NULL; }` workaround in

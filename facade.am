@@ -356,13 +356,13 @@ public class Widget {
                 // origin when MeasureWidth overflows W.
                 let lblW: int = font.MeasureWidth(this.Text)
                 let lblOffset: int = this.W - lblW
-                let lblX: int = this.X + lblOffset / 2
+                var lblX: int = this.X + lblOffset / 2
                 if (lblX < this.X + textPadX) { lblX = this.X + textPadX }
                 win.DrawText(font, this.Text, lblX, textY, textColor)
             }
         }
         if (this.Kind == WidgetKind.BUTTON()) {
-            let bg: Color = surface
+            var bg: Color = surface
             if (this.Pressed) { bg = accent }
             win.FillRect(bounds, bg)
             win.DrawRect(bounds, border)
@@ -373,17 +373,17 @@ public class Widget {
                 // than the button (offset becomes 0 anyway).
                 let textW: int = font.MeasureWidth(this.Text)
                 let btnOffset: int = this.W - textW
-                let centerX: int = this.X + btnOffset / 2
+                var centerX: int = this.X + btnOffset / 2
                 if (centerX < this.X + textPadX) { centerX = this.X + textPadX }
                 win.DrawText(font, this.Text, centerX, textY, textColor)
             }
         }
         if (this.Kind == WidgetKind.CHECKBOX() || this.Kind == WidgetKind.RADIO()) {
             // Indicator: a small square on the left half of H.
-            let indSize: int = this.H
+            var indSize: int = this.H
             if (indSize > this.W) { indSize = this.W }
             let ind: Rect = new Rect(this.X, this.Y, indSize, indSize)
-            let indBg: Color = surface
+            var indBg: Color = surface
             if (this.Checked) { indBg = accent }
             win.FillRect(ind, indBg)
             win.DrawRect(ind, border)
@@ -394,7 +394,7 @@ public class Widget {
         }
         if (this.Kind == WidgetKind.TEXTBOX()) {
             win.FillRect(bounds, surface)
-            let bc: Color = border
+            var bc: Color = border
             if (this.Focused) { bc = accent }
             win.DrawRect(bounds, bc)
             if (font != null) {
@@ -435,8 +435,8 @@ public class Widget {
             win.FillRect(bounds, surface)
             win.DrawRect(bounds, border)
             if (font != null) {
-                let label: string = this.Text
-                let labelColor: Color = textMuted
+                var label: string = this.Text
+                var labelColor: Color = textMuted
                 let sel: int = this.SelectedIndex
                 if (sel >= 0 && sel < this.Items.Count()) {
                     label = this.Items.Get(sel)
@@ -451,7 +451,7 @@ public class Widget {
                     while (i < nItems) {
                         let rowY: int = this.Y + this.H + i * this.H
                         let rowR: Rect = new Rect(this.X, rowY, this.W, this.H)
-                        let rowBg: Color = surface
+                        var rowBg: Color = surface
                         if (i == this.SelectedIndex) { rowBg = accent }
                         win.FillRect(rowR, rowBg)
                         win.DrawRect(rowR, border)
@@ -484,7 +484,7 @@ public class Widget {
                         }
                         let item: string = this.Items.Get(i)
                         let titleW: int = font.MeasureWidth(item)
-                        let titleX: int = cellX + (cellW - titleW) / 2
+                        var titleX: int = cellX + (cellW - titleW) / 2
                         if (titleX < cellX + textPadX) { titleX = cellX + textPadX }
                         win.DrawText(font, item, titleX, textY, textColor)
                         i = i + 1
